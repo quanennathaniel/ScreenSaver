@@ -10,7 +10,8 @@
     <style>
         body {
             background-color: black;
-            color: white;
+            color: #a65c1e;
+            transition: color 2s ease;
             font-family: "Outfit", sans-serif;
             font-optical-sizing: auto;
             font-style: normal;
@@ -39,6 +40,8 @@
         function updateTime() {
             const now = new Date();
             let hours24 = now.getHours();
+            const isDaytime = hours24 >= 7 && hours24 < 19;
+            document.body.style.color = isDaytime ? '#FFFFFF' : '#a65c1e';
             const ampm = hours24 >= 12 ? 'PM' : 'AM';
             let hours12 = hours24 % 12;
             if (hours12 === 0) hours12 = 12;
